@@ -37,13 +37,13 @@
   :ensure t)
 
 (with-eval-after-load 'eglot
-  (progn
-    (setopt eglot-connect-timeout nil)
-    (keymap-set eglot-mode-map "C-c a" 'eglot-code-actions)
-    (add-to-list 'eglot-server-programs
-		 '(tsx-ts-mode
-		   typescript-ts-mode
-		   js-ts-mode . ("tsc" "--lsp" "--stdio")))))
+  (setopt eglot-connect-timeout nil)
+  (setopt eglot-max-file-watches nil)
+  (keymap-set eglot-mode-map "C-c a" #'eglot-code-actions)
+  (keymap-set eglot-mode-map "C-c e" #'eglot-code-action-extract)  
+  (add-to-list 'eglot-server-programs
+               '((tsx-ts-mode typescript-ts-mode js-ts-mode)
+                 . ("tsc" "--lsp" "--stdio"))))
 
 (add-to-list 'auto-mode-alist '("\\.ts" . typescript-ts-mode))
 (add-to-list 'auto-mode-alist '("\\.tsx" . tsx-ts-mode))
